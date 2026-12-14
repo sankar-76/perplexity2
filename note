@@ -1,0 +1,37 @@
+-Authentication system
+-chat with AI
+-chat history
+- messages storage 
+- AI with internet research feature
+
+
+user---
+
+__id
+username
+email
+password
+verified
+createdAt
+updatedAt
+
+
+
+
+chat ----
+
+__id
+user
+title
+createdAt
+updatedAt
+
+
+
+message----
+
+
+_id
+chat
+content
+role : [user,ai]
