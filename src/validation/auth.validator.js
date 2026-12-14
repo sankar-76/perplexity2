@@ -28,3 +28,16 @@ export const registerValidater = [
    
    validate
 ];
+
+
+export const  loginValidater = [
+   body("email")
+   .trim()
+   .notEmpty().withMessage("Email is required")
+   .isEmail().withMessage("Please provide a valid email"),
+
+   body("Password")
+   .isEmpty(),withMessage("Passwortd is required"),
+
+   validate
+]

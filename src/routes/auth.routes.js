@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { register, verifyEmail } from "../controllers/auth.controller.js";
-import { registerValidater } from "../validation/auth.validator.js";
+import { register, verifyEmail, login } from "../controllers/auth.controller.js";
+import { registerValidater, loginValidater } from "../validation/auth.validator.js";
 
 
 const authRouter = Router();
@@ -12,8 +12,20 @@ const authRouter = Router();
  * @body {username, email, password}
 */
 
-
 authRouter.post("/register", registerValidater, register);
+
+
+/**
+ * 
+ * jab user link click karega uske baad jake voh login page pe jayega then the db value trure hoga {verification}
+ * 
+ * @route GET/api/auth/verify-email
+ * @test Verify user's email address 
+ * @acess Public 
+ * @query {Token}
+ */
+authRouter.post("/login", loginValidater, login)
+
 
 authRouter.get('/verify-email',verifyEmail )
 
