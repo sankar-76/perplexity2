@@ -124,46 +124,46 @@ export async function login(req, res) {
  @query {token} 
  */
 
-export async function verifyEmail(req,res) {
+// export async function verifyEmail(req,res) {
 
-   const {token} = req.body; 
-
-   try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+   
+//    try {
+//       const {token} = req.body; 
+//       const decoded = jwt.verify(token, process.env.JWT_SECRET);
   
 
-   const user = await userModel.findOne({email: decoded.email})
-   if (!user) {
-      return res.status(400).json({
-         message: "Invalid token",
-         sucess: false,
-         err:" User not found"
-      })
-   }
-   user.verified = true
+//    const user = await userModel.findOne({email: decoded.email})
+//    if (!user) {
+//       return res.status(400).json({
+//          message: "Invalid token",
+//          sucess: false,
+//          err:" User not found"
+//       })
+//    }
+//    user.verified = true
    
-   await user.save();
+//    await user.save();
 
- const html = 
+//  const html = 
    
-   `
-   <h1> Email Verified Successfully </h1>
-   <p> Your email has been verified , You can log in to your account, </p>
-   <a href="http://localhost:3000/login"> Go to Login </a>
-   `
-   return  res.send(html); 
+//    `
+//    <h1> Email Verified Successfully </h1>
+//    <p> Your email has been verified , You can log in to your account, </p>
+//    <a href="http://localhost:3000/login"> Go to Login </a>
+//    `
+//    return  res.send(html); 
    
-   } 
+//    } 
    
-   catch(err) {
-      return res.status(400).json({
-         message: "Invalid or expired token",
-         success: false,
-         err: err.message
-      })
-   }
+//    catch(err) {
+//       return res.status(400).json({
+//          message: "Invalid or expired token",
+//          success: false,
+//          err: err.message
+//       })
+//    }
 
-}
+// }
 
 
 // export async function verifyEmail(req, res) {
@@ -212,3 +212,50 @@ export async function verifyEmail(req,res) {
 //       });
 //    }
 // }
+export async function verifyEmail(req, res) {
+   try {
+      // Get token from URL query parameters
+      const { token } = req.query;
+
+      if (!token) {
+         return res.status(400).json({
+            success: false,
+            message: "Verification token is missing"
+         });
+      }
+
+      // Verify JWT
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+      // Find user using decoded email
+      const user = await userModel.findOne({
+         email: decoded.email
+      });
+
+      if (!user) {
+         return res.status(400).json({
+            success: false,
+            message: "User not found"
+         });
+      }
+
+      // Update verification status
+      user.verify = true;
+
+      await user.save();
+
+      return res.send(`
+         <h1>Email Verified Successfully!</h1>
+         <p>Your email has been verified.</p>
+         <a href="http://localhost:3000/login">Go to Login</a>
+      `);
+
+   } catch (error) {
+      console.error("Email verification error:", error);
+
+      return res.status(400).json({
+         success: false,
+         message: "Invalid or expired verification token"
+      });
+   }
+}

@@ -1,4 +1,4 @@
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -38,7 +38,7 @@ userSchema.pre('save', async function () {
    
 });
 
-userSchema.method.comparePassword = function (candidatePassword){
+userSchema.methods.comparePassword = function (candidatePassword){
    return bcrypt.compare(candidatePassword, this.password);
 };
 /**

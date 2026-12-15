@@ -37,7 +37,7 @@ export const  loginValidater = [
    .isEmail().withMessage("Please provide a valid email"),
 
    body("Password")
-   .isEmpty(),withMessage("Passwortd is required"),
+   .isEmpty().withMessage("Passwortd is required"),
 
    validate
 ]
