@@ -56,6 +56,30 @@ export async function register(req,res) {
 }
 
 /**
+ * @dec Get current logged in user's details
+ * @route GET /api/auth/get-me
+ * @access Private
+ */
+
+   export async function getMe(req, res)  {
+      const userId = req.user.id; 
+
+      const user = await userModel.findById(userId).select("password")
+      if (!user) {
+         return res.status(404).json({
+            message: "User not found",
+            sucess: false, 
+            err: "User not found"
+         })
+      }
+      res.status(200).json({
+         message:  "User details fetched sucessfully",
+         success:true,
+         user
+   })
+   } 
+
+/**
  * @desc Login user and return JWT token 
  * @route POST/api/auth/login
  * @access PUblic 
@@ -85,7 +109,7 @@ export async function login(req, res) {
       })
       }
 
-      if (!user.verified) {
+      if (!user.verify) {
          return res.status(400).json({
             message: "Please verify your email before logging in",
             success: false,
@@ -96,7 +120,7 @@ export async function login(req, res) {
       const token = jwt.sign({
          id: user._id,
          username: user.username,
-      }, Process.env.JWT_SECRET, { expiresIn: '7d'}
+      }, process.env.JWT_SECRET, { expiresIn: '7d'}
    )
 
    res.cookie("token", token)

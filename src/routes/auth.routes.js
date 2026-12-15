@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { register, verifyEmail, login } from "../controllers/auth.controller.js";
+import { register, verifyEmail, login, getMe } from "../controllers/auth.controller.js";
 import { registerValidater, loginValidater } from "../validation/auth.validator.js";
-
+import { authUser } from "../middleware/auth.middleware.js";
 
 const authRouter = Router();
 
@@ -25,6 +25,16 @@ authRouter.post("/register", registerValidater, register);
  * @query {Token}
  */
 authRouter.post("/login", loginValidater, login)
+
+
+/**
+ * @route GET/api/auth/get-me
+ * @desc Get current logged in user's details
+ * @access Private
+ * 
+ */
+authRouter.get('/get-me',authUser, getMe)
+
 
 
 authRouter.get('/verify-email',verifyEmail )
