@@ -6,9 +6,3 @@ const model = new ChatGoogle({
   apiKey: process.env.GEMINI_API_KEY
 });
 
-export async function testAi() {
-   model.invoke("What is capital of INDIA ?").then((response) => {
-      console.log(response.text);
-      
-   } )
-}
