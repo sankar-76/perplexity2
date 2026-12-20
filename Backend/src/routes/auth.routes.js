@@ -26,7 +26,7 @@ authRouter.post("/register", registerValidater, register);
  */
 authRouter.post("/login", loginValidater, login)
 
-
+   
 /**
  * @route GET/api/auth/get-me
  * @desc Get current logged in user's details
