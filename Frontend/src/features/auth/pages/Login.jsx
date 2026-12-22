@@ -1,38 +1,52 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 
 const Login = () => {
-  const [formData, setFormData] = useState({ email: '', password: '' })
-  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (event) => {
-    const { name, value } = event.target
-    setFormData((current) => ({ ...current, [name]: value }))
-    setSubmitted(false)
-  }
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+    setSubmitted(false);
+  };
 
   const handleSubmit = (event) => {
-    event.preventDefault()
-    setSubmitted(true)
-  }
+    event.preventDefault();
+    setSubmitted(true);
+  };
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-black px-4 py-8 text-slate-100">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl" />
         <div className="absolute -bottom-40 -right-20 h-[30rem] w-[30rem] rounded-full bg-sky-300/30 blur-3xl" />
       </div>
 
       <section className="relative w-full max-w-sm rounded-2xl border border-blue-500/40 bg-slate-950/95 p-6 shadow-2xl shadow-blue-900/30 backdrop-blur-xl sm:p-8">
         <div className="mb-6">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-sky-300">Welcome back</p>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Sign in to your account</h1>
-          <p className="mt-2 text-sm text-slate-400">Enter your details to continue.</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-sky-300">
+            Welcome back
+          </p>
+          <h1 className="text-2xl font-bold tracking-tight text-white">
+            Sign in to your account
+          </h1>
+          <p className="mt-2 text-sm text-slate-400">
+            Enter your details to continue.
+          </p>
         </div>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-slate-200">Email</label>
+            <label
+              htmlFor="login-email"
+              className="mb-1.5 block text-sm font-medium text-slate-200"
+            >
+              Email
+            </label>
             <input
               id="login-email"
               name="email"
@@ -47,7 +61,12 @@ const Login = () => {
           </div>
 
           <div>
-            <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-slate-200">Password</label>
+            <label
+              htmlFor="login-password"
+              className="mb-1.5 block text-sm font-medium text-slate-200"
+            >
+              Password
+            </label>
             <input
               id="login-password"
               name="password"
@@ -67,20 +86,29 @@ const Login = () => {
           >
             Sign in
           </button>
-          <p className="min-h-5 text-center text-sm text-sky-300" aria-live="polite">
-            {submitted ? 'Form submitted.' : ''}
+          <p
+            className="min-h-5 text-center text-sm text-sky-300"
+            aria-live="polite"
+          >
+            {submitted ? "Form submitted." : ""}
           </p>
         </form>
 
-        <nav aria-label="Account navigation" className="mt-4 text-center text-sm text-slate-400">
+        <nav
+          aria-label="Account navigation"
+          className="mt-4 text-center text-sm text-slate-400"
+        >
           <span>Don&apos;t have an account? </span>
-          <Link to="/register" className="font-semibold text-sky-300 transition hover:text-sky-200">
+          <Link
+            to="/register"
+            className="font-semibold text-sky-300 transition hover:text-sky-200"
+          >
             Create one
           </Link>
         </nav>
       </section>
     </main>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;
