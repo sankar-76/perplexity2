@@ -1,19 +1,25 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { login } from "../service/auth.api";
 
 const Login = () => {
-  const [formData, setFormData] = useState({ email: "", password: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [status, setStatus] = useState({ message: "", isError: false });
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((current) => ({ ...current, [name]: value }));
-    setSubmitted(false);
-  };
-
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
+    setStatus({ message: "", isError: false });
+
+    try {
+      const response = await login({ email, password });
+      setStatus({ message: response.message, isError: false });
+    } catch (error) {
+      setStatus({
+        message: error.response?.data?.message || "Login failed. Please try again.",
+        isError: true,
+      });
+    }
   };
 
   return (
@@ -53,8 +59,8 @@ const Login = () => {
               type="email"
               autoComplete="email"
               required
-              value={formData.email}
-              onChange={handleChange}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
               className="w-full rounded-lg border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
             />
@@ -73,8 +79,8 @@ const Login = () => {
               type="password"
               autoComplete="current-password"
               required
-              value={formData.password}
-              onChange={handleChange}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"
               className="w-full rounded-lg border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
             />
@@ -87,10 +93,10 @@ const Login = () => {
             Sign in
           </button>
           <p
-            className="min-h-5 text-center text-sm text-sky-300"
+            className={`min-h-5 text-center text-sm ${status.isError ? "text-red-400" : "text-sky-300"}`}
             aria-live="polite"
           >
-            {submitted ? "Form submitted." : ""}
+            {status.message}
           </p>
         </form>
 
