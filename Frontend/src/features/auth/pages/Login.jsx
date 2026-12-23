@@ -1,22 +1,38 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { login } from "../service/auth.api";
+import { useAuth } from "../hook/useAuth";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState({ message: "", isError: false });
 
+  const navigate = useNavigate();
+  const { handelLogin } = useAuth();
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     setStatus({ message: "", isError: false });
 
     try {
-      const response = await login({ email, password });
-      setStatus({ message: response.message, isError: false });
+      const payload = { email, password };
+
+      const response = await login(payload);
+
+      // Update authentication state
+      handelLogin(response.data);
+
+      setStatus({
+        message: response.message,
+        isError: false,
+      });
+
+      navigate("/");
     } catch (error) {
       setStatus({
-        message: error.response?.data?.message || "Login failed. Please try again.",
+        message:
+          error.response?.data?.message || "Login failed. Please try again.",
         isError: true,
       });
     }

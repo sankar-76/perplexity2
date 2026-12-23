@@ -5,7 +5,7 @@ import Register from "../features/auth/pages/Register.jsx";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/login" replace />,
+    element: <h1>Home page</h1>,
   },
   {
     path: "/login",
@@ -15,4 +15,4 @@ export const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
-])
+]);
